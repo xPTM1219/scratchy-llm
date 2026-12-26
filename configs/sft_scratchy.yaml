@@ -1,0 +1,21 @@
+# Full fine-tune of the Scratchy MoE init checkpoint on data/scratchy.
+name: sft_scratchy
+model: checkpoints/scratchy_moe_init
+seq_len: 2048
+batch_size: 1
+grad_accum: 8
+lr: 5.0e-5
+min_lr: 5.0e-6
+warmup_steps: 60
+weight_decay: 0.01
+grad_clip: 1.0
+epochs: 2
+eval_interval: 50
+eval_iters: 10
+log_interval: 5
+grad_checkpoint: true
+seed: 1337
+out_dir: checkpoints/scratchy
+train_file: data/scratchy/train.jsonl
+val_file: data/scratchy/val.jsonl
+teacher: Qwen/Qwen3-0.6B

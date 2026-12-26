@@ -1,0 +1,20 @@
+# Smoke-test config: ~9M parameters.
+name: scratch_tiny
+dim: 256
+n_layer: 6
+n_head: 4
+seq_len: 512
+batch_size: 8
+grad_accum: 4
+lr: 1.0e-3
+min_lr: 1.0e-4
+warmup_steps: 20
+weight_decay: 0.1
+grad_clip: 1.0
+dropout: 0.0
+grad_checkpoint: false
+epochs: 1
+eval_interval: 50
+log_interval: 10
+seed: 1337
+out_dir: checkpoints/scratch_tiny

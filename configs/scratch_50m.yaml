@@ -1,0 +1,20 @@
+# ~47M parameter config.
+name: scratch_50m
+dim: 512
+n_layer: 12
+n_head: 8
+seq_len: 1024
+batch_size: 8
+grad_accum: 8
+lr: 6.0e-4
+min_lr: 6.0e-5
+warmup_steps: 30
+weight_decay: 0.1
+grad_clip: 1.0
+dropout: 0.0
+grad_checkpoint: false
+epochs: 1
+eval_interval: 50
+log_interval: 10
+seed: 1337
+out_dir: checkpoints/scratch_50m

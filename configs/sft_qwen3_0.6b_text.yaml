@@ -1,0 +1,20 @@
+# Text-only fine-tune of Qwen3-0.6B: plain user/assistant text, no tool turns.
+name: sft_qwen3_0.6b_text
+model: Qwen/Qwen3-0.6B
+seq_len: 2048
+batch_size: 1
+grad_accum: 8
+lr: 5.0e-5
+min_lr: 5.0e-6
+warmup_steps: 10
+weight_decay: 0.01
+grad_clip: 1.0
+epochs: 2
+eval_interval: 20
+eval_iters: 0
+log_interval: 5
+grad_checkpoint: true
+seed: 1337
+out_dir: checkpoints/sft_qwen3_0.6b_text
+train_file: data/chat_text/dataset-train.jsonl
+val_file: data/chat_text/dataset-val.jsonl
