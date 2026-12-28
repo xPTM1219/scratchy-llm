@@ -131,6 +131,16 @@ python scripts/13_eval_scratchy.py --ckpt checkpoints/scratchy
 python scripts/scratchy_chat.py --ckpt checkpoints/scratchy --prompt "Hi, how are you?"
 ```
 
+Dense repair (`scratchy:0.6b-fix`): the router often selected two copies of
+the same FFN half. This merges the copies back into a dense Qwen3 model:
+
+```bash
+python scripts/15_collapse_moe.py   # -> checkpoints/scratchy_0.6b_fix/
+# then convert_hf_to_gguf.py, llama-quantize Q4_K_M, and in
+# checkpoints/scratchy_0.6b_fix-gguf/: ollama create scratchy:0.6b-fix -f Modelfile
+python scripts/14_eval_tools.py --models scratchy:0.6b-fix  # -> reports/eval_v2/test.md
+```
+
 Support scripts: `scripts/scratchy_tools.py` (system prompt, tool catalog,
 observed-to-canonical tool map), `scripts/scratchy_format.py` (Scratchy chat
 template segments, tool XML rendering, token/label masks) and
