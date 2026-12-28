@@ -141,6 +141,23 @@ python scripts/15_collapse_moe.py   # -> checkpoints/scratchy_0.6b_fix/
 python scripts/14_eval_tools.py --models scratchy:0.6b-fix  # -> reports/eval_v2/test.md
 ```
 
+### Scratchy v2 trainer
+
+Plan: `.termide/plans/scratchy-v2-improvement-12-27-2026.md`. Dense bases only.
+
+```bash
+python scripts/test_sft_v2.py   # gates: data, loss, weights change, overfit
+python scripts/16_sft_v2.py --config configs/sft_v2_lora.yaml   # 1B-2B bases
+python scripts/16_sft_v2.py --config configs/sft_v2_full.yaml   # 0.6B, full fp32
+# --set KEY=VALUE ... replaces config values, --name sets the output folder
+# -> checkpoints/<name>/{best,last,merged}/, reports/train_<name>.{log,json}
+```
+
+- `best/` has the most correct cases of `data/eval_v2/dev.jsonl`.
+- `vram_reserve_gb` keeps GPU memory free for the desktop.
+- `scripts/sft_v2_data.py` uses the chat template of the base and the tool
+  schema order of Ollama, so the training text is equal to the served prompt.
+
 Support scripts: `scripts/scratchy_tools.py` (system prompt, tool catalog,
 observed-to-canonical tool map), `scripts/scratchy_format.py` (Scratchy chat
 template segments, tool XML rendering, token/label masks) and

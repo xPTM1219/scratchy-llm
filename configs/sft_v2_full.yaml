@@ -1,0 +1,19 @@
+# Full fp32 fine-tune. Only for a 0.6B base: about 16 bytes per parameter.
+name: sft_v2_full
+model: Qwen/Qwen3-0.6B
+mode: full
+seq_len: 4096
+batch_tokens: 4096        # padded tokens in one micro-batch; 8192 does not fit in 16 GB
+grad_accum: 8
+lr: 2.0e-5
+weight_decay: 0.01
+grad_clip: 1.0
+vram_reserve_gb: 2.0      # GPU memory that stays free for the desktop
+epochs: 1
+eval_every: 200
+val_sequences: 200
+max_sequences_per_row: 8
+dev_max_new_tokens: 256   # stops repetition loops early
+train_file: data/v2/train.jsonl     # made in Phase 3
+val_file: data/v2/val.jsonl
+dev_cases: data/eval_v2/dev.jsonl   # checkpoint selection, never the test split

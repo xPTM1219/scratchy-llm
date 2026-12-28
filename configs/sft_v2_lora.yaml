@@ -1,0 +1,21 @@
+# LoRA fine-tune for the 1B-2B bases: fp32 adapters on a frozen bf16 base.
+name: sft_v2_lora
+model: ibm-granite/granite-4.0-1b   # replace after the Phase 4 bake-off
+mode: lora
+lora_rank: 64
+lora_alpha: 64
+seq_len: 4096
+batch_tokens: 8192        # padded tokens in one micro-batch
+grad_accum: 4
+lr: 1.0e-4
+weight_decay: 0.01
+grad_clip: 1.0
+vram_reserve_gb: 2.0      # GPU memory that stays free for the desktop
+epochs: 1
+eval_every: 200
+val_sequences: 200
+max_sequences_per_row: 8
+dev_max_new_tokens: 256   # stops repetition loops early
+train_file: data/v2/train.jsonl     # made in Phase 3
+val_file: data/v2/val.jsonl
+dev_cases: data/eval_v2/dev.jsonl   # checkpoint selection, never the test split
