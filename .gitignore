@@ -3,6 +3,7 @@
 data/
 checkpoints/
 reports/
+.termide/
 
 # Files
 *.pyc
